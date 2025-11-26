@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wonre - Modern Real Estate Application
 
-## Getting Started
+Wonre is a premium, full-stack real estate application built with Next.js 16, designed to provide a seamless experience for buying, selling, and renting properties. It features a modern, responsive UI, robust authentication, and comprehensive property management capabilities.
 
-First, run the development server:
+![Wonre Hero](https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=600&fit=crop)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Tech Stack
+
+- **Framework:** [Next.js 16 (App Router)](https://nextjs.org/)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Database:** [MongoDB](https://www.mongodb.com/) with [Mongoose](https://mongoosejs.com/)
+- **Authentication:** Custom JWT (JSON Web Tokens) with HTTP-only cookies
+- **Security:** bcryptjs for password hashing
+
+## ✨ Features
+
+### 🔐 Authentication & Security
+
+- **Secure Sign Up & Login:** User registration and login with input validation.
+- **JWT Authentication:** Stateless authentication using HTTP-only cookies for enhanced security.
+- **Protected Routes:** Middleware to protect admin and user-specific routes.
+- **Role-Based Access Control:** Admin and User roles with specific permissions.
+
+### 🏠 Property Management
+
+- **Advanced Search:** Filter properties by location, type, price range, bedrooms, and bathrooms.
+- **Property Listings:** Browse a grid of available properties with key details.
+- **Property Details:** Comprehensive view of property features, amenities, location, and agent contact info.
+- **Featured Properties:** Highlighted properties on the homepage.
+
+### 🎨 User Interface
+
+- **Modern Design:** Clean, glassmorphism-inspired UI with smooth transitions and animations.
+- **Responsive Layout:** Fully optimized for mobile, tablet, and desktop devices.
+- **Interactive Components:**
+  - Auto-playing Hero Carousel
+  - Service cards with hover effects
+  - Image galleries for properties
+  - Loading skeletons and animations
+
+### 👤 User Dashboard
+
+- **Profile Management:** View and manage user profile details.
+- **Wishlist:** (Coming Soon) Save favorite properties.
+- **Dashboard:** Personalized area for authenticated users.
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- Node.js 18+ installed
+- MongoDB instance (local or Atlas)
+
+### Installation
+
+1. **Clone the repository:**
+
+   ```bash
+   git clone https://github.com/yourusername/wonre.git
+   cd wonre
+   ```
+
+2. **Install dependencies:**
+
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables:**
+   Create a `.env.local` file in the root directory and add the following:
+
+   ```env
+   MONGODB_URI=your_mongodb_connection_string
+   JWT_SECRET=your_strong_jwt_secret_key
+   NODE_ENV=development
+   ```
+
+4. **Run the development server:**
+
+   ```bash
+   npm run dev
+   ```
+
+5. **Open the application:**
+   Visit [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 📁 Project Structure
+
+```
+src/
+├── app/                  # Next.js App Router pages and API routes
+│   ├── api/              # Backend API endpoints (auth, properties)
+│   ├── auth/             # Authentication pages (login, register)
+│   ├── dashboard/        # User dashboard pages
+│   ├── properties/       # Property listing and detail pages
+│   ├── globals.css       # Global styles
+│   ├── layout.tsx        # Root layout
+│   └── page.tsx          # Homepage
+├── components/           # Reusable UI components
+│   ├── ui/               # shadcn/ui primitives
+│   ├── Hero.tsx          # Homepage hero section
+│   ├── Navbar.tsx        # Responsive navigation bar
+│   └── ...
+├── constants/            # Static data and constants
+├── hooks/                # Custom React hooks (useAuth)
+├── lib/                  # Utility functions (db, jwt, auth)
+├── models/               # Mongoose database models
+└── types/                # TypeScript type definitions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🤝 Contributing
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📄 License
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the MIT License.
