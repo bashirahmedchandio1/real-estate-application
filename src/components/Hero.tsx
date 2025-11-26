@@ -1,5 +1,5 @@
 "use client";
-
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import {
   ChevronLeft,
@@ -246,10 +246,11 @@ export default function Hero() {
                 className="group overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer"
               >
                 <div className="relative h-48 overflow-hidden">
-                  <img
+                  <Image
                     src={property.image}
                     alt={property.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-300"
                   />
                   <div className="absolute top-3 left-3">
                     <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">
