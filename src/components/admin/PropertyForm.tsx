@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -30,7 +31,8 @@ export function PropertyForm({ initialData, propertyId }: PropertyFormProps) {
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>(initialData?.amenities || []);
   const [customAmenity, setCustomAmenity] = useState("");
 
-  const { register, handleSubmit, formState: { errors } } = useForm<PropertyFormData>({    defaultValues: {
+  const { register, handleSubmit, formState: { errors } } = useForm<PropertyFormData>({
+    defaultValues: {
       title: initialData?.title || "",
       description: initialData?.description || "",
       price: initialData?.price || 0,

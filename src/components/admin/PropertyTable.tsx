@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 
-interface Property {
+export interface Property {
   _id: string;
   title: string;
   price: number;

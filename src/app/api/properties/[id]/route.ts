@@ -112,7 +112,7 @@ export async function PUT(
     console.error('Error updating property:', error);
     
     // Handle duplicate slug error
-    if (error.code === 11000) {
+    if ((error as any).code === 11000) {
       return NextResponse.json(
         { error: 'A property with this slug already exists' },
         { status: 409 }

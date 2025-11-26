@@ -1,21 +1,13 @@
+"use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { DashboardShell } from "@/components/admin/DashboardShell";
-import { PropertyTable } from "@/components/admin/PropertyTable";
+import { PropertyTable, Property } from "@/components/admin/PropertyTable";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Search } from "lucide-react";
 
-interface Property {
-  _id: string;
-  title: string;
-  price: number;
-  location: string;
-  isPublished: boolean;
-  images: string[];
-  type: string;
-  status: string;
-}
+
 
 export default function PropertiesPage() {
   const [properties, setProperties] = useState<Property[]>([]);

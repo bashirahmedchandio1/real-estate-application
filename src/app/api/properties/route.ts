@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
     } = validation.data;
 
     // Build filter query
-    const filter: Record<string, unknown> = { isPublished: true };
+    const filter: Record<string, any> = { isPublished: true };
 
     if (type) filter.type = type;
     if (status) filter.status = status;
@@ -165,7 +165,7 @@ export async function POST(request: NextRequest) {
     console.error('Error creating property:', error);
     
     // Handle duplicate slug error
-    if (error.code === 11000) {
+    if ((error as any).code === 11000) {
       return NextResponse.json(
         { error: 'A property with this slug already exists' },
         { status: 409 }

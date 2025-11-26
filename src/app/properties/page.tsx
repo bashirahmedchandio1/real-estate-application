@@ -27,6 +27,20 @@ const PROPERTY_TAGS = [
 
 const CATEGORIES = ['House', 'Apartment', 'Condo', 'Villa', 'Land', 'Commercial'];
 
+interface Property {
+  _id: string;
+  title: string;
+  price: number;
+  location: string;
+  bedrooms: number;
+  bathrooms: number;
+  area: number;
+  images: string[];
+  status: string;
+  type: string;
+  amenities: string[];
+}
+
 async function fetchProperties(params: URLSearchParams) {
   const res = await fetch(`/api/properties?${params.toString()}`);
   if (!res.ok) throw new Error('Failed to fetch properties');
